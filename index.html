@@ -30,7 +30,7 @@
 {"@type":"Question","name":"網站上的價格就是最後價格嗎？","acceptedAnswer":{"@type":"Answer","text":"價目表照店家網站公布的價格（115 年 3 月 1 日起調整），都是「起」價，實際價格依毛況、體型現場確認。"}}]}]</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@900&family=LXGW+WenKai+TC:wght@700&display=swap" rel="stylesheet">
 <style>
 /* 毛剪的店家顏色：店標的黑「毛」字配白牆；暖木色（木門）是示範站自選的強調色。風格在 style.css */
 :root{--brand:#1C1A18;--brand-d:#000;--hi:#E8B46C;--sign-fg:#FFFFFF;--stamp:#8A4A1E;--stamp-light:#E8B46C}
@@ -151,9 +151,6 @@ if(!sessionStorage.getItem(k)&&!matchMedia('(prefers-reduced-motion: reduce)').m
   el.addEventListener('click',()=>{clearTimeout(end);done()});
 }}
 </script>
-<div class="ticker" role="region" aria-label="店家公告"><div class="tk">
-  <span>每天 09:30–20:00（依店家網站）</span><span>公休日會在 LINE 公告，出發前建議先預約</span><span>洗一洗含剪指甲、剃腹部及腳底毛、拔耳毛、修剪眼睛周圍</span><span>透明隔間拉門，看得到整個美容過程</span><span>低敏沐浴精，含銀離子抑菌</span><span>預約請加 LINE 或打電話</span>
-</div></div>
 
 <header class="sign" id="top">
   <div class="bar">
@@ -213,7 +210,7 @@ if(!sessionStorage.getItem(k)&&!matchMedia('(prefers-reduced-motion: reduce)').m
 <section id="story" aria-labelledby="storyTitle">
   <div class="shead in-m"><h2 id="storyTitle" class="reveal">看得到的寵物美容</h2></div>
   <div class="story">
-    <p class="yr reveal d1">毛<small>店標的「毛」字，像狗狗的背影</small></p>
+    <div class="route reveal d1"><p><b>送來</b><i>把毛孩交給美容師</i></p><span class="line" aria-hidden="true"><span>透明拉門</span></span><p><b>接回家</b><i>整個過程主人都看得到</i></p></div>
     <ol class="reveal d2">
       <li><b>透明的美容過程</b>美容區用透明隔間拉門，主人能看到整個過程。</li>
       <li><b>低敏沐浴精</b>含銀離子抑菌、長效除臭抗菌。</li>
@@ -243,15 +240,15 @@ if(!sessionStorage.getItem(k)&&!matchMedia('(prefers-reduced-motion: reduce)').m
 <section id="faq" aria-labelledby="faqTitle">
   <div class="shead in-m"><h2 id="faqTitle" class="reveal">常見問題</h2></div>
   <div class="faq reveal d1">
-    <details><summary>要怎麼預約？</summary><p>加 LINE（@245fgain）或打電話 04-2280-9819 都可以。網站的預約清單可以先選好犬種和項目，按「複製清單」貼到 LINE 傳給店家。</p></details>
-    <details><summary>洗一洗包含哪些？</summary><p>剪指甲、剃腹部及腳底毛、拔耳毛、修剪眼睛周圍。</p></details>
-    <details><summary>洗一洗和洗+剪差在哪？</summary><p>洗+剪是基礎美容再加臉部精緻修剪。身體造型另外加價：貴賓臉 +50、貴賓腳 +100、腳柱 +300、腳球 +200。</p></details>
-    <details><summary>長毛的狗狗要加錢嗎？</summary><p>長毛犬毛長超過一個排梳，加收 50 元。</p></details>
-    <details><summary>我家狗狗的犬種沒列在價目表上？</summary><p>沒列到的犬種請打電話詢價：04-2280-9819。</p></details>
-    <details><summary>用什麼沐浴精？</summary><p>低敏沐浴精，含銀離子抑菌、長效除臭抗菌。</p></details>
-    <details><summary>看得到美容的過程嗎？</summary><p>美容區是透明隔間拉門，主人能看到整個美容過程。</p></details>
-    <details><summary>營業時間？哪天休息？</summary><p>店家網站寫每天 09:30–20:00。公休日會在 FB 或 LINE 公告，出發前建議先預約。最後一個時段請先問店家。</p></details>
-    <details><summary>網站上的價格就是最後價格嗎？</summary><p>價目表照店家網站公布的價格（115 年 3 月 1 日起調整），都是「起」價，實際價格依毛況、體型現場確認。</p></details>
+    <div class="qa"><h3>要怎麼預約？</h3><p>加 LINE（@245fgain）或打電話 04-2280-9819 都可以。網站的預約清單可以先選好犬種和項目，按「複製清單」貼到 LINE 傳給店家。</p></div>
+    <div class="qa"><h3>洗一洗包含哪些？</h3><p>剪指甲、剃腹部及腳底毛、拔耳毛、修剪眼睛周圍。</p></div>
+    <div class="qa"><h3>洗一洗和洗+剪差在哪？</h3><p>洗+剪是基礎美容再加臉部精緻修剪。身體造型另外加價：貴賓臉 +50、貴賓腳 +100、腳柱 +300、腳球 +200。</p></div>
+    <div class="qa"><h3>長毛的狗狗要加錢嗎？</h3><p>長毛犬毛長超過一個排梳，加收 50 元。</p></div>
+    <div class="qa"><h3>我家狗狗的犬種沒列在價目表上？</h3><p>沒列到的犬種請打電話詢價：04-2280-9819。</p></div>
+    <div class="qa"><h3>用什麼沐浴精？</h3><p>低敏沐浴精，含銀離子抑菌、長效除臭抗菌。</p></div>
+    <div class="qa"><h3>看得到美容的過程嗎？</h3><p>美容區是透明隔間拉門，主人能看到整個美容過程。</p></div>
+    <div class="qa"><h3>營業時間？哪天休息？</h3><p>店家網站寫每天 09:30–20:00。公休日會在 FB 或 LINE 公告，出發前建議先預約。最後一個時段請先問店家。</p></div>
+    <div class="qa"><h3>網站上的價格就是最後價格嗎？</h3><p>價目表照店家網站公布的價格（115 年 3 月 1 日起調整），都是「起」價，實際價格依毛況、體型現場確認。</p></div>
   </div>
 </section>
 
@@ -284,9 +281,7 @@ if(!sessionStorage.getItem(k)&&!matchMedia('(prefers-reduced-motion: reduce)').m
 
 <footer>
   <div class="big" aria-hidden="true">毛剪</div>
-  <nav class="foot-nav" aria-label="頁尾選單">
-    <a href="#menu">價目表</a><a href="#order">預約清單</a><a href="#story">店家故事</a><a href="#first">第一次來</a><a href="#faq">常見問題</a><a href="#visit">時間地點</a><a href="https://line.me/R/ti/p/@245fgain" target="_blank" rel="noopener">加 LINE</a><a href="tel:0422809819">打電話 04-2280-9819</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%AF%9B%E5%89%AAMOCUT%E5%AF%B5%E7%89%A9%E7%BE%8E%E5%AE%B9+%E5%8F%B0%E4%B8%AD%E5%B8%82%E5%8D%97%E5%8D%80%E4%BB%81%E5%92%8C%E8%B7%AF282%E8%99%9F" target="_blank" rel="noopener">Google 地圖導航</a><a href="#top">回到最上面 ↑</a>
-  </nav>
+  <nav class="foot-nav" aria-label="頁尾選單"><a href="#menu">價目表</a><a href="#visit">時間地點</a><a href="https://line.me/R/ti/p/@245fgain" target="_blank" rel="noopener">加 LINE</a><a href="tel:0422809819">打電話 04-2280-9819</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%AF%9B%E5%89%AAMOCUT%E5%AF%B5%E7%89%A9%E7%BE%8E%E5%AE%B9+%E5%8F%B0%E4%B8%AD%E5%B8%82%E5%8D%97%E5%8D%80%E4%BB%81%E5%92%8C%E8%B7%AF282%E8%99%9F" target="_blank" rel="noopener">Google 地圖導航</a></nav>
   <div class="meta">
     <p>毛剪MOCUT 寵物美容・臺中市南區仁和路 282 號・電話 <span class="num">04-2280-9819</span>・每天 09:30–20:00（依店家網站，公休日在 LINE 公告）</p>
     <p class="credit">提案用示範網站，非店家官方網站。價目表和營業時間照店家網站。照片是 Unsplash 的示意圖，不是店家實拍：修剪中的白色小狗 Buddy AN、泡澡的巴哥 Heiko Giesberg、包毛巾的博美 Hayffield L、包毛巾的小貓 Dan Wayman（<a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash 授權</a>）；濕答答的柯基 <a href="https://www.flickr.com/photos/41894168277@N01/919790963" target="_blank" rel="noopener">mikegoren</a>（<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>，經裁切）；洗澡的西施和大型犬 rawpixel（CC0）。</p>
@@ -316,7 +311,6 @@ const SVC={wash:'洗一洗',cut:'洗+剪'};
 const DAYS=['日','一','二','三','四','五','六'];
 const SLOTS=[[570,1200]];
 const fmt=m=>String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
-{const tk=document.querySelector('.ticker .tk');tk.insertAdjacentHTML('beforeend',[...tk.children].map(c=>c.outerHTML.replace('<span','<span aria-hidden="true"')).join(''))}
 const openDay=()=>true; // 沒有固定公休日，公休在 LINE 公告
 function status(now){
   const d=now.getDay(),m=now.getHours()*60+now.getMinutes();
@@ -463,8 +457,8 @@ document.getElementById('whenEdit').addEventListener('click',()=>{
 });
 // 常見問題和結構化資料要一致
 {const ld=JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent)[1].mainEntity;
-const qs=[...document.querySelectorAll('.faq details')];
-console.assert(ld.length===qs.length&&ld.every((q,i)=>q.name===qs[i].querySelector('summary').textContent&&q.acceptedAnswer.text===qs[i].querySelector('p').textContent),'FAQ 和 JSON-LD 不一致')}
+const qs=[...document.querySelectorAll('.faq .qa')];
+console.assert(ld.length===qs.length&&ld.every((q,i)=>q.name===qs[i].querySelector('h3').textContent&&q.acceptedAnswer.text===qs[i].querySelector('p').textContent),'FAQ 和 JSON-LD 不一致')}
 
 document.getElementById('copy').addEventListener('click',async()=>{
   const items=[...cart.values()].map(c=>`${lineOf(c).name} ×${c.n}`).join('、');
