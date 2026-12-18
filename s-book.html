@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><meta name="color-scheme" content="only light">
+<title>毛剪MOCUT 寵物美容｜台中南區仁和路（預約單風格）</title>
+<link rel="icon" href="img/icon-48.png" sizes="48x48">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* 預約單風格：客人最想知道「我家這隻多少錢」，所以首屏就是一張預約單：選犬種、選項目，價格馬上出來，再傳 LINE。
+   奶油黃底、白色單子、黑色按鈕。 */
+:root{--bg:#FBF4DF;--paper:#FFFFFF;--ink:#1F1D18;--soft:#5A5446;--line:#ECE2C6;--green:#1F1D18;--green-d:#3A362C;--tint:#FCE9A6;--m:clamp(18px,4vw,56px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.8 "Noto Sans TC",system-ui,sans-serif;letter-spacing:.02em;text-autospace:normal}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--m)}
+.num{font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:12px;background:var(--green);color:#fff;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:16px;transition:background-color 150ms}
+@media (hover:hover){.btn:hover{background:var(--green-d)}}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+@media (hover:hover){.btn.ghost:hover{background:#FFFAEB}}
+
+header{display:flex;align-items:center;gap:16px;padding-top:14px;padding-bottom:14px}
+header img{height:48px;width:auto}
+header span{margin-right:auto;font-size:15px;color:var(--soft);line-height:1.4}
+header a.tel{font-weight:700;padding:10px 0;text-underline-offset:6px}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;padding-top:clamp(8px,2vw,24px);padding-bottom:clamp(56px,8vw,96px)}
+h1{font-size:clamp(32px,3.6vw,48px);line-height:1.3;font-weight:900}
+.sub{margin-top:10px;color:var(--soft)}
+
+/* 預約單 */
+.form{margin-top:24px;background:var(--paper);border-radius:20px;padding:clamp(20px,3vw,32px);box-shadow:0 1px 2px rgba(70,55,10,.06),0 16px 32px -20px rgba(70,55,10,.25)}
+.form label,.form legend{display:block;font-size:15px;font-weight:700;margin-bottom:8px}
+.form fieldset{border:0;margin-top:20px}
+select{width:100%;min-height:52px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:#FFFCF2;font:500 17px "Noto Sans TC",sans-serif;color:var(--ink)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#F6EED6;border-radius:14px;padding:5px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{margin:0;min-height:48px;display:flex;align-items:center;justify-content:center;border-radius:10px;font-weight:500;cursor:pointer;transition:background-color 150ms}
+.seg input:checked+label{background:var(--paper);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.seg input:focus-visible+label{outline:2px solid var(--green);outline-offset:2px}
+.seg input:disabled+label{color:#9aa198;cursor:not-allowed}
+.form .chk{display:flex;align-items:center;gap:12px;min-height:48px;margin-top:14px;font-weight:500;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--green)}
+.total{display:flex;justify-content:space-between;align-items:end;margin-top:20px;padding-top:18px;border-top:1px dashed var(--line)}
+.total span{font-size:15px;color:var(--soft)}
+.total b{font-size:44px;font-weight:900;line-height:1}
+.total b small{font-size:16px;font-weight:500;margin-left:4px}
+.hint{margin-top:8px;font-size:14px;color:var(--soft)}
+.go{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+
+.photo img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:20px}
+.photo figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+.photo ul{list-style:none;margin-top:20px;display:grid;gap:10px}
+.photo li{background:var(--tint);border-radius:14px;padding:14px 18px;font-size:16px}
+.photo li b{display:block}
+
+/* 完整價目表 */
+.full{background:var(--paper);padding-top:clamp(56px,8vw,96px);padding-bottom:clamp(56px,8vw,96px)}
+.full h2{font-size:clamp(28px,3vw,40px);font-weight:900}
+.full .note{margin-top:6px;color:var(--soft);font-size:16px}
+table{width:100%;border-collapse:collapse;margin-top:24px;font-variant-numeric:tabular-nums}
+th{text-align:left;font-weight:500;font-size:15px;color:var(--soft);padding:10px 12px;border-bottom:2px solid var(--ink)}
+th:nth-child(n+2),td:nth-child(n+2){text-align:right;width:22%}
+td{padding:12px;border-bottom:1px solid var(--line)}
+td:first-child{font-weight:500}
+tr.on td{background:var(--tint)}
+.extra{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:24px;font-size:15px;color:var(--soft)}
+.extra b{display:block;color:var(--ink)}
+
+footer{padding:36px var(--m) 60px;max-width:1200px;margin:0 auto;font-size:15px;color:var(--soft)}
+footer b{color:var(--ink)}
+footer a.map{display:inline-block;padding:10px 0;font-weight:700;color:var(--ink);text-underline-offset:5px}
+
+@media (max-width:860px){
+  header span{display:none}
+  header img{margin-right:auto}
+  .hero{grid-template-columns:1fr}
+  .photo{order:2}
+  .extra{grid-template-columns:1fr}
+  td,th{padding-left:6px;padding-right:6px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header class="wrap">
+  <img src="img/own/logo-ink.png" width="1274" height="1182" alt="毛剪 MOCUT">
+  <span>寵物美容<br>台中南區仁和路 282 號</span>
+  <a class="tel num" href="tel:0422809819">04-2280-9819</a>
+</header>
+
+<main>
+<section class="wrap hero">
+  <div>
+    <h1>你家這隻，<br>洗一次多少錢？</h1>
+    <p class="sub">選犬種和項目，價格馬上算給你看，再傳 LINE 跟店家約時間。</p>
+    <form class="form" id="form" onsubmit="return false">
+      <label for="breed">犬種</label>
+      <select id="breed"></select>
+      <fieldset><legend>項目</legend>
+        <div class="seg">
+          <input type="radio" name="svc" id="svcW" value="wash" checked><label for="svcW">洗一洗</label>
+          <input type="radio" name="svc" id="svcC" value="cut"><label for="svcC">洗＋剪</label>
+        </div>
+      </fieldset>
+      <label class="chk"><input type="checkbox" id="long">毛長超過一個排梳（+50）</label>
+      <div class="total"><span>參考價</span><b class="num" id="sum">400<small>元起</small></b></div>
+      <p class="hint" id="hint">洗一洗包含剪指甲、剃腹部及腳底毛、拔耳毛、修剪眼睛周圍。</p>
+      <div class="go">
+        <button class="btn ghost" type="button" id="copy">複製內容</button>
+        <a class="btn" href="https://line.me/R/ti/p/@245fgain">傳 LINE 預約</a>
+      </div>
+    </form>
+  </div>
+  <figure class="photo">
+    <img src="img/own/front.webp" width="995" height="919" alt="毛剪的店門口，玻璃門上貼著紅色的大吉貼紙，裡面是白色美容區" fetchpriority="high">
+    <figcaption>店門口。美容區是透明隔間，看得到整個過程。</figcaption>
+    <ul>
+      <li><b>低敏沐浴精</b>含銀離子抑菌、長效除臭抗菌。</li>
+      <li><b>每天 09:30–20:00</b>公休日在 FB 或 LINE 公告，出發前先預約。</li>
+    </ul>
+  </figure>
+</section>
+
+<section class="full" id="price" aria-labelledby="pt">
+  <div class="wrap">
+    <h2 id="pt">完整價目表</h2>
+    <p class="note">照店家網站公布的價格（115 年 3 月 1 日起），都是「起」價，依毛況、體型現場確認。</p>
+    <table><thead><tr><th scope="col">犬種</th><th scope="col">洗一洗</th><th scope="col">洗＋剪</th></tr></thead><tbody id="rows"></tbody></table>
+    <div class="extra">
+      <p><b>洗＋剪的造型加價</b>貴賓臉 +50、貴賓腳 +100、腳柱 +300、腳球 +200。</p>
+      <p><b>手剪另計</b>貴賓、法鬥、傑克羅素 +400 起；比熊、柯基、喜樂蒂 +500 起。</p>
+      <p><b>沒有你家的犬種？</b>請打電話詢價 04-2280-9819。</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="where"><b>毛剪MOCUT 寵物美容</b>・臺中市南區仁和路 282 號・04-2280-9819・LINE @245fgain<br>
+<a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%AF%9B%E5%89%AAMOCUT%E5%AF%B5%E7%89%A9%E7%BE%8E%E5%AE%B9+%E5%8F%B0%E4%B8%AD%E5%B8%82%E5%8D%97%E5%8D%80%E4%BB%81%E5%92%8C%E8%B7%AF282%E8%99%9F">Google 地圖導航</a><br>
+提案用示範網站，非店家官方網站。照片和店標取自店家網站。</footer>
+
+<script src="menu.js"></script>
+<script src="switch.js"></script>
+<script>
+{
+  const sel=document.getElementById('breed'),W=document.getElementById('svcW'),C=document.getElementById('svcC'),L=document.getElementById('long');
+  const sum=document.getElementById('sum'),hint=document.getElementById('hint'),rows=document.getElementById('rows');
+  sel.innerHTML=PETS.map((p,i)=>`<option value="${i}">${p.name}</option>`).join('');
+  rows.innerHTML=PETS.map((p,i)=>`<tr data-i="${i}"><td>${p.name}</td><td>${p.wash}</td><td>${p.cat?'—':p.cut}</td></tr>`).join('');
+  const text=()=>{const p=PETS[sel.value];return `毛剪預約：${p.name}・${C.checked?'洗＋剪':'洗一洗'}${L.checked?'・長毛':''}・參考價 ${sum.firstChild.textContent} 元起`};
+  const up=()=>{
+    const p=PETS[sel.value];
+    C.disabled=!!p.cat;if(p.cat)W.checked=true;
+    const v=(C.checked?p.cut:p.wash)+(L.checked?LONG_HAIR:0);
+    sum.firstChild.textContent=v.toLocaleString();
+    hint.textContent=C.checked?'洗＋剪是基礎美容再加臉部精緻修剪，身體造型另外加價。'+(p.hand?`手剪 +${p.hand} 起。`:''):(p.cat?'貓咪只有洗一洗。':'洗一洗包含剪指甲、剃腹部及腳底毛、拔耳毛、修剪眼睛周圍。');
+    rows.querySelectorAll('tr').forEach(r=>r.classList.toggle('on',r.dataset.i===sel.value));
+  };
+  [sel,W,C,L].forEach(e=>e.addEventListener('change',up));
+  rows.addEventListener('click',e=>{const r=e.target.closest('tr');if(!r)return;sel.value=r.dataset.i;up();document.getElementById('form').scrollIntoView({behavior:'smooth',block:'center'})});
+  document.getElementById('copy').addEventListener('click',e=>{navigator.clipboard&&navigator.clipboard.writeText(text()).then(()=>{e.target.textContent='已複製';setTimeout(()=>e.target.textContent='複製內容',1500)})});
+  up();
+}
+</script>
+</body></html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><meta name="color-scheme" content="only light">
+<title>毛剪MOCUT 寵物美容｜台中南區仁和路（沐浴精風格）</title>
+<link rel="icon" href="img/icon-48.png" sizes="48x48">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* 沐浴精風格：顏色取自店家網站上那張沐浴精瓶子插圖，橘色瓶身、綠色底。
+   版面圓潤、留白多，像洗完澡的毛孩一樣乾淨。橘色只當填色，文字用深色。 */
+:root{--bg:#FBF8F3;--paper:#FFFFFF;--ink:#24211D;--soft:#5E574F;--line:#ECE4D8;--orange:#F07A1A;--orange-t:#9C4A0C;--wash:#FDEBDB;--green:#47704C;--m:clamp(18px,4vw,56px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.85 "Noto Sans TC",system-ui,sans-serif;letter-spacing:.02em;text-autospace:normal}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--m)}
+.num{font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:999px;background:var(--orange);color:var(--ink);font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:16px;transition:background-color 150ms}
+@media (hover:hover){.btn:hover{background:#F58C35}}
+.btn:active{transform:scale(.98)}
+.btn.line{background:var(--ink);color:#fff}
+@media (hover:hover){.btn.line:hover{background:#3d3832}}
+
+header{display:flex;align-items:center;gap:24px;padding-top:16px;padding-bottom:16px}
+header .logo{height:52px;width:auto;margin-right:auto}
+header nav{display:flex;gap:24px}
+header nav a{text-decoration:none;padding:10px 0}
+@media (hover:hover){header nav a:hover{color:var(--orange-t)}}
+
+/* 首屏：大照片在左、圓角；右邊插圖、標題、兩個價格 */
+.hero{display:grid;grid-template-columns:7fr 6fr;gap:clamp(28px,5vw,72px);align-items:center;padding-top:clamp(12px,3vw,32px)}
+.hero .ph{border-radius:32px;overflow:hidden;background:var(--wash)}
+.hero .ph img{width:100%;aspect-ratio:553/400;object-fit:cover}
+.hero .ill{width:120px;border-radius:20px}
+h1{font-size:clamp(36px,4.4vw,60px);line-height:1.3;font-weight:900;letter-spacing:.02em;margin-top:22px}
+.hero p{margin-top:18px;color:var(--soft);max-width:26em}
+.two{display:flex;gap:12px;margin-top:26px}
+.two div{flex:1;background:var(--paper);border-radius:20px;padding:16px 20px;box-shadow:0 1px 2px rgba(60,40,20,.06),0 8px 20px -14px rgba(60,40,20,.25)}
+.two span{display:block;font-size:15px;color:var(--soft)}
+.two b{font-size:32px;font-weight:900}
+.two b small{font-size:15px;font-weight:500;margin-left:2px}
+.hero .acts{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
+
+/* 洗一洗包含什麼 */
+.inc{margin-top:clamp(64px,8vw,104px);background:var(--paper);border-radius:32px;padding:clamp(28px,4vw,48px);display:grid;grid-template-columns:1fr 2fr;gap:32px;align-items:center}
+.inc h2{font-size:clamp(26px,2.8vw,36px);font-weight:900;line-height:1.35}
+.inc ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px 28px}
+.inc li{display:flex;gap:12px;align-items:baseline;font-weight:500}
+.inc li::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--orange);translate:0 -2px}
+
+/* 價目卡 */
+.price{padding-top:clamp(64px,8vw,104px)}
+.price h2{font-size:clamp(30px,3.4vw,44px);font-weight:900}
+.price .note{margin-top:8px;color:var(--soft);font-size:16px;max-width:36em}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.card{background:var(--paper);border-radius:24px;padding:22px 22px 18px;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(60,40,20,.05)}
+.card h3{font-size:17px;font-weight:700;line-height:1.6;flex:1}
+.card .row{display:flex;gap:10px;margin-top:16px}
+.add{flex:1;min-height:56px;border-radius:16px;border:0;background:var(--wash);color:var(--ink);cursor:pointer;font:500 14px "Noto Sans TC",sans-serif;line-height:1.3;transition:background-color 150ms}
+.add b{display:block;font-size:22px;font-weight:900;font-variant-numeric:tabular-nums}
+@media (hover:hover){.add:hover{background:#FBDCC0}}
+.add[aria-pressed="true"]{background:var(--orange)}
+.extra{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px;font-size:15px;color:var(--soft)}
+.extra p{padding:16px 20px;border:1px dashed #E2D6C6;border-radius:20px}
+.extra b{display:block;color:var(--ink)}
+
+.see{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:clamp(64px,8vw,104px)}
+.see img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:24px}
+.see p{margin-top:10px;font-weight:500}
+.see p span{display:block;font-weight:400;font-size:15px;color:var(--soft)}
+
+footer{margin-top:clamp(64px,8vw,104px);background:var(--paper);padding:36px var(--m) 130px;font-size:15px;color:var(--soft)}
+footer .in{max-width:1200px;margin:0 auto}
+footer b{color:var(--ink)}
+footer a.map{display:inline-block;padding:10px 0;font-weight:700;color:var(--orange-t);text-underline-offset:5px}
+
+.cart{position:fixed;left:50%;bottom:16px;translate:-50% 0;display:flex;align-items:center;gap:16px;padding:8px 8px 8px 22px;background:var(--ink);color:#fff;border-radius:999px;box-shadow:0 10px 30px -12px rgba(0,0,0,.5);transition:opacity 200ms,translate 200ms}
+.cart[hidden]{display:flex;opacity:0;translate:-50% 20px;pointer-events:none}
+.cart .btn{min-height:44px}
+
+@media (max-width:860px){
+  header nav{display:none}
+  header .logo{height:44px}
+  .hero{grid-template-columns:1fr}
+  .hero .ph{border-radius:24px}
+  .hero .ill{display:none}
+  h1{margin-top:4px}
+  .inc{grid-template-columns:1fr}
+  .inc ul{grid-template-columns:1fr}
+  .cards,.extra{grid-template-columns:1fr}
+  .see{grid-template-columns:1fr}
+  .cart{left:10px;right:10px;translate:none;justify-content:space-between}
+  .cart[hidden]{translate:0 20px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header class="wrap">
+  <img class="logo" src="img/own/logo-ink.png" width="1274" height="1182" alt="毛剪 MOCUT">
+  <nav aria-label="主選單"><a href="#price">價目</a><a href="#inc">洗一洗包含</a><a href="#where">時間地點</a></nav>
+  <a class="btn line" href="https://line.me/R/ti/p/@245fgain">加 LINE 預約</a>
+</header>
+
+<main class="wrap">
+<section class="hero">
+  <div class="ph"><img src="img/own/poodle.webp" width="553" height="312" alt="美容台上的貴賓閉著眼睛，美容師正在幫牠梳毛" fetchpriority="high"></div>
+  <div>
+    <img class="ill" src="img/own/shampoo.webp" width="469" height="417" alt="毛剪的沐浴精瓶子插圖">
+    <h1>低敏沐浴精，<br>含銀離子抑菌。</h1>
+    <p>長效除臭抗菌。美容區是透明隔間拉門，送來之後看得到整個過程。台中南區仁和路 282 號。</p>
+    <div class="two">
+      <div><span>洗一洗</span><b class="num">400<small>元起</small></b></div>
+      <div><span>洗＋剪</span><b class="num">800<small>元起</small></b></div>
+    </div>
+    <div class="acts"><a class="btn" href="#price">選我家狗狗</a><a class="btn line" href="tel:0422809819">打電話 04-2280-9819</a></div>
+  </div>
+</section>
+
+<section class="inc" id="inc">
+  <h2>洗一洗<br>就包含這些</h2>
+  <ul><li>剪指甲</li><li>剃腹部及腳底毛</li><li>拔耳毛</li><li>修剪眼睛周圍</li></ul>
+</section>
+
+<section class="price" id="price" aria-labelledby="pt">
+  <h2 id="pt">價目</h2>
+  <p class="note">照店家網站公布的價格（115 年 3 月 1 日起），都是「起」價，依毛況、體型現場確認。按價格加進預約清單。</p>
+  <div class="cards" id="cards"></div>
+  <div class="extra">
+    <p><b>長毛 +50</b>毛長超過一個排梳。</p>
+    <p><b>手剪另計</b>貴賓、法鬥、傑克羅素 +400 起；比熊、柯基、喜樂蒂 +500 起。</p>
+    <p><b>沒有你家的犬種？</b>打電話詢價 04-2280-9819。</p>
+  </div>
+</section>
+
+<section class="see" aria-label="店裡的照片">
+  <figure><img src="img/own/ear.webp" width="553" height="312" alt="美容師用鑷子幫傑克羅素清耳朵" loading="lazy"><p>清耳朵<span>拔耳毛、清耳朵，洗一洗就包含。</span></p></figure>
+  <figure><img src="img/own/door.webp" width="1200" height="937" alt="毛剪的店門口：黑框玻璃拉門，裡面是白色的美容區" loading="lazy"><p>店門口<span>拉門後面就是美容區。</span></p></figure>
+</section>
+</main>
+
+<footer id="where"><div class="in"><b>毛剪MOCUT 寵物美容</b>・臺中市南區仁和路 282 號・04-2280-9819・LINE @245fgain・每天 09:30–20:00，公休日在 FB 或 LINE 公告<br>
+<a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%AF%9B%E5%89%AAMOCUT%E5%AF%B5%E7%89%A9%E7%BE%8E%E5%AE%B9+%E5%8F%B0%E4%B8%AD%E5%B8%82%E5%8D%97%E5%8D%80%E4%BB%81%E5%92%8C%E8%B7%AF282%E8%99%9F">Google 地圖導航</a><br>
+提案用示範網站，非店家官方網站。照片、插圖和店標取自店家網站。</div></footer>
+
+<div class="cart" id="cart" hidden aria-live="polite"><span id="ct"></span><a class="btn" href="https://line.me/R/ti/p/@245fgain">傳 LINE 預約</a></div>
+
+<script src="menu.js"></script>
+<script src="switch.js"></script>
+<script>
+{
+  const box=document.getElementById('cards'),picked=new Map();
+  box.innerHTML=GROUPS.map((g,i)=>`<div class="card"><h3>${g.breeds.join('、')}</h3><div class="row">`+
+    `<button class="add" type="button" data-k="${i}w" data-p="${g.wash}" aria-pressed="false">洗一洗<b>${g.wash}</b></button>`+
+    (g.cat?'':`<button class="add" type="button" data-k="${i}c" data-p="${g.cut}" aria-pressed="false">洗＋剪<b>${g.cut}</b></button>`)+`</div></div>`).join('');
+  const cart=document.getElementById('cart'),ct=document.getElementById('ct');
+  box.addEventListener('click',e=>{
+    const b=e.target.closest('.add');if(!b)return;
+    const on=!picked.has(b.dataset.k);on?picked.set(b.dataset.k,+b.dataset.p):picked.delete(b.dataset.k);
+    b.setAttribute('aria-pressed',on);
+    const sum=[...picked.values()].reduce((a,v)=>a+v,0);
+    ct.textContent=`預約清單 ${picked.size} 項・$${sum.toLocaleString()} 起`;cart.hidden=!picked.size;
+  });
+}
+</script>
+</body></html>
