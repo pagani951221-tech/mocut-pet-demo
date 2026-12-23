@@ -131,7 +131,7 @@ footer b{color:var(--ink)}
 /* 預約清單：有選才出現 */
 .cart{position:fixed;left:50%;bottom:16px;translate:-50% 0;display:flex;align-items:center;gap:18px;padding:8px 8px 8px 20px;background:var(--ink);color:#fff;border-radius:8px;box-shadow:0 10px 30px -12px rgba(0,0,0,.45);transition:opacity 200ms,translate 200ms}
 .cart[hidden]{display:flex;opacity:0;translate:-50% 20px;pointer-events:none}
-.cart .btn{min-height:44px;background:#fff;color:var(--ink)}
+.cart .btn{flex:none;white-space:nowrap;min-height:44px;background:#fff;color:var(--ink)}
 
 @media (max-width:860px){
   header nav{display:none}
@@ -199,7 +199,7 @@ footer b{color:var(--ink)}
   <div class="notes" id="first">
     <p><b>洗一洗就包含</b>剪指甲、剃腹部及腳底毛、拔耳毛、修剪眼睛周圍。</p>
     <p><b>長毛另加 50 元</b>毛長超過一個排梳。手剪另計：貴賓、法鬥、傑克羅素 +400 起。</p>
-    <p><b>沒有你家的犬種？</b>請打電話詢價：<a class="num" href="tel:0422809819">04-2280-9819</a></p>
+    <p><b>沒有你家的犬種？</b>請打電話詢價：<a class="num" href="tel:0422809819" style="display:inline-block;padding:9px 0">04-2280-9819</a></p>
   </div>
 </section>
 
