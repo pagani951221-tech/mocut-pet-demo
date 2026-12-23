@@ -87,13 +87,7 @@ html[data-style="fresh"] .pr .big small{color:#fff}
 .foot-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid color-mix(in srgb,currentColor 55%,transparent);font-weight:700;text-decoration:none}
 @media (hover:hover){.foot-nav a:hover{text-decoration:underline;text-underline-offset:5px;border-color:currentColor}}
 /* 店家故事 */
-.story{display:grid;grid-template-columns:5fr 7fr;gap:var(--m);margin:0 var(--m);align-items:center}
-.story .yr{font:900 clamp(120px,18vw,240px)/.9 var(--head);color:var(--brand)}
-.story .yr small{display:block;font:700 clamp(20px,2vw,28px)/1.3 var(--body);color:var(--ink);margin-top:16px}
-.story ol{list-style:none;display:grid;gap:12px;counter-reset:s}
-.story li{background:var(--paper);padding:18px 20px 18px 64px;border-radius:var(--r);position:relative;counter-increment:s}
-.story li::before{content:counter(s);position:absolute;left:20px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--hi);color:var(--ink);font-weight:700;display:grid;place-items:center}
-.story li b{display:block;font-size:19px}
+.story{margin:0 var(--m)}
 /* 第一次來 */
 .group{margin:0 var(--m);background:var(--ink);color:#F1EEEA;border-radius:var(--r);padding:clamp(28px,4vw,56px);display:grid;grid-template-columns:7fr 5fr;gap:28px 48px;align-items:center}
 .group h3{font-size:clamp(26px,3vw,40px);color:var(--hi)}
@@ -125,6 +119,33 @@ html[data-style="fresh"] .pr .big small{color:#fff}
 @keyframes puff{from{opacity:0;transform:scale(.3)}}
 .intro p{font:900 clamp(24px,5vw,40px)/1.2 var(--head);letter-spacing:.04em;min-height:1.2em}
 @media (prefers-reduced-motion:reduce){.ticker .tk{animation:none;flex-wrap:wrap;white-space:normal}.ticker [aria-hidden]{display:none}.intro{display:none}}
+/* 檢查後補的，四個舊首頁一樣。style.css 現在的新頁面也在用，所以改在這裡 */
+.nb,.group p a{white-space:nowrap}
+html:is([data-style="sign"],[data-style="chalk"]) .group :is(.steps b,.btn.ol){color:#1f3a68}
+/* 價格字跟著格子縮放，「$2500 起」要在同一行 */
+.pr{container-type:inline-size}
+.pr .big{font-size:clamp(18px,calc((100cqi - 21px)/3.1),50px)}
+@media (max-width:480px){html[data-style] .side{margin-left:0;margin-right:0}.side .cap{padding-left:16px;padding-right:16px}.duo{gap:8px}.pr{padding:14px 10px}.pr .big small{font-size:15px;margin-left:2px}}
+p,li{text-wrap-style:pretty}
+.nm,.pick>span,.cat small{text-wrap-style:balance}
+.cat small{word-break:keep-all;overflow-wrap:anywhere}
+html[data-style="cafe"] :is(.story,.tips) li{box-shadow:none}
+html:is([data-style="sign"],[data-style="chalk"],[data-style="fresh"]) .bar{opacity:1}
+html:is([data-style="sign"],[data-style="chalk"],[data-style="fresh"]) .bar>:not(.btn){opacity:.9}
+html[data-style="fresh"] .sign{position:relative;z-index:1}
+html[data-style="cafe"] .below::before{right:max(0px,calc(var(--m) - 4vw))}
+html[data-style="chalk"] .story li:nth-child(n){background:none;transform:none}
+@media (min-width:761px){footer{padding-bottom:96px}.route{margin-top:24px}}
+/* 橫放的平板：價目表排兩欄時，品名和價格會疊在一起，改一欄、說明卡放寬 */
+@media (min-width:861px) and (max-width:1139px){.wall{grid-template-columns:1fr 1fr}.rows{grid-template-columns:1fr}}
+@media (max-width:359px),(min-width:1140px) and (max-width:1279px){html[data-style="chalk"] .pick{font-size:18px}}
+@media (max-width:1139px){html[data-style="sign"] .rows .row+.row{border-top:1px solid var(--tone)}html[data-style="cafe"] .rows .row+.row{border-top:1px solid rgba(30,26,23,.06)}}
+@media (max-width:760px){
+  .callbar{left:0;right:0;bottom:0;padding:8px 12px max(8px,env(safe-area-inset-bottom));background:var(--bg);box-shadow:0 -8px 20px -12px rgba(20,20,20,.35)}
+  .route .line{margin-top:52px}
+  html[data-style="cafe"] .group{margin:0 12px;border-radius:6px}
+}
+@media (max-width:380px){.styler{padding:6px 4px}.styler button{padding:0 10px}}
 </style>
 <script>{const s=new URLSearchParams(location.search).get('style');if(s&&/^[a-z]+$/.test(s))document.documentElement.dataset.style=s}</script>
 </head>
@@ -222,9 +243,9 @@ if(!sessionStorage.getItem(k)&&!matchMedia('(prefers-reduced-motion: reduce)').m
 <section id="first" aria-labelledby="firstTitle">
   <div class="group reveal">
     <div>
-      <h3 id="firstTitle">第一次來？</h3>
+      <h3 id="firstTitle">第一次來</h3>
       <ol class="steps">
-        <li><b>先預約</b>加 LINE（@245fgain）或打電話 04-2280-9819。</li>
+        <li><b>先預約</b>加 LINE（@245fgain）或打電話 <span class="nb">04-2280-9819</span>。</li>
         <li><b>洗一洗就包含</b>剪指甲、剃腹部及腳底毛、拔耳毛、修剪眼睛周圍。</li>
         <li><b>價目表沒有你家的犬種？</b>請打電話詢價。</li>
       </ol>
@@ -240,11 +261,11 @@ if(!sessionStorage.getItem(k)&&!matchMedia('(prefers-reduced-motion: reduce)').m
 <section id="faq" aria-labelledby="faqTitle">
   <div class="shead in-m"><h2 id="faqTitle" class="reveal">常見問題</h2></div>
   <div class="faq reveal d1">
-    <div class="qa"><h3>要怎麼預約？</h3><p>加 LINE（@245fgain）或打電話 04-2280-9819 都可以。網站的預約清單可以先選好犬種和項目，按「複製清單」貼到 LINE 傳給店家。</p></div>
+    <div class="qa"><h3>要怎麼預約？</h3><p>加 LINE（@245fgain）或打電話 <span class="nb">04-2280-9819</span> 都可以。網站的預約清單可以先選好犬種和項目，按「複製清單」貼到 LINE 傳給店家。</p></div>
     <div class="qa"><h3>洗一洗包含哪些？</h3><p>剪指甲、剃腹部及腳底毛、拔耳毛、修剪眼睛周圍。</p></div>
     <div class="qa"><h3>洗一洗和洗+剪差在哪？</h3><p>洗+剪是基礎美容再加臉部精緻修剪。身體造型另外加價：貴賓臉 +50、貴賓腳 +100、腳柱 +300、腳球 +200。</p></div>
     <div class="qa"><h3>長毛的狗狗要加錢嗎？</h3><p>長毛犬毛長超過一個排梳，加收 50 元。</p></div>
-    <div class="qa"><h3>我家狗狗的犬種沒列在價目表上？</h3><p>沒列到的犬種請打電話詢價：04-2280-9819。</p></div>
+    <div class="qa"><h3>我家狗狗的犬種沒列在價目表上？</h3><p>沒列到的犬種請打電話詢價：<span class="nb">04-2280-9819</span>。</p></div>
     <div class="qa"><h3>用什麼沐浴精？</h3><p>低敏沐浴精，含銀離子抑菌、長效除臭抗菌。</p></div>
     <div class="qa"><h3>看得到美容的過程嗎？</h3><p>美容區是透明隔間拉門，主人能看到整個美容過程。</p></div>
     <div class="qa"><h3>營業時間？哪天休息？</h3><p>店家網站寫每天 09:30–20:00。公休日會在 FB 或 LINE 公告，出發前建議先預約。最後一個時段請先問店家。</p></div>
@@ -259,7 +280,7 @@ if(!sessionStorage.getItem(k)&&!matchMedia('(prefers-reduced-motion: reduce)').m
       <h3 id="dayTitle">營業時間（依店家網站）</h3>
       <ul class="hours num" id="hours"></ul>
       <p class="last"><span>最後一個時段</span><b>請先問店家</b></p>
-      <p class="hnote">公休日會在 LINE 公告，出發前建議先預約。</p>
+      <p class="hnote">公休日會在 FB 或 LINE 公告，出發前建議先預約。</p>
     </div>
     <div class="reveal d2">
       <h3>地址</h3>
@@ -283,7 +304,7 @@ if(!sessionStorage.getItem(k)&&!matchMedia('(prefers-reduced-motion: reduce)').m
   <div class="big" aria-hidden="true">毛剪</div>
   <nav class="foot-nav" aria-label="頁尾選單"><a href="#menu">價目表</a><a href="#visit">時間地點</a><a href="https://line.me/R/ti/p/@245fgain" target="_blank" rel="noopener">加 LINE</a><a href="tel:0422809819">打電話 04-2280-9819</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%AF%9B%E5%89%AAMOCUT%E5%AF%B5%E7%89%A9%E7%BE%8E%E5%AE%B9+%E5%8F%B0%E4%B8%AD%E5%B8%82%E5%8D%97%E5%8D%80%E4%BB%81%E5%92%8C%E8%B7%AF282%E8%99%9F" target="_blank" rel="noopener">Google 地圖導航</a></nav>
   <div class="meta">
-    <p>毛剪MOCUT 寵物美容・臺中市南區仁和路 282 號・電話 <span class="num">04-2280-9819</span>・每天 09:30–20:00（依店家網站，公休日在 LINE 公告）</p>
+    <p>毛剪MOCUT 寵物美容・臺中市南區仁和路 282 號・電話 <span class="num">04-2280-9819</span>・每天 09:30–20:00（依店家網站，公休日在 FB 或 LINE 公告）</p>
     <p class="credit">提案用示範網站，非店家官方網站。價目表和營業時間照店家網站。照片是 Unsplash 的示意圖，不是店家實拍：修剪中的白色小狗 Buddy AN、泡澡的巴哥 Heiko Giesberg、包毛巾的博美 Hayffield L、包毛巾的小貓 Dan Wayman（<a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash 授權</a>）；濕答答的柯基 <a href="https://www.flickr.com/photos/41894168277@N01/919790963" target="_blank" rel="noopener">mikegoren</a>（<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>，經裁切）；洗澡的西施和大型犬 rawpixel（CC0）。</p>
   </div>
 </footer>
@@ -311,10 +332,10 @@ const SVC={wash:'洗一洗',cut:'洗+剪'};
 const DAYS=['日','一','二','三','四','五','六'];
 const SLOTS=[[570,1200]];
 const fmt=m=>String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
-const openDay=()=>true; // 沒有固定公休日，公休在 LINE 公告
+const openDay=()=>true; // 沒有固定公休日，公休在 FB 或 LINE 公告
 function status(now){
   const d=now.getDay(),m=now.getHours()*60+now.getMinutes();
-  if(openDay(d)) for(const[s,e] of SLOTS) if(m>=s&&m<e) return{open:true,text:'營業中・'+fmt(e)+' 打烊（公休日看 LINE 公告）'};
+  if(openDay(d)) for(const[s,e] of SLOTS) if(m>=s&&m<e) return{open:true,text:'營業中・'+fmt(e)+' 打烊（公休日看 FB 或 LINE 公告）'};
   for(let i=0;i<8;i++){
     const dd=(d+i)%7; if(!openDay(dd)) continue;
     for(const[s] of SLOTS) if(i>0||s>m) return{open:false,text:'休息中・'+(i===0?'今天':i===1?'明天':'週'+DAYS[dd])+' '+fmt(s)+' 開門'};
@@ -334,7 +355,7 @@ document.getElementById('hours').innerHTML=[1,2,3,4,5,6,0].map(d=>
 const board=document.getElementById('board'),side=document.getElementById('side');
 const petRow=(p,i)=>`<div class="row"><button class="pick" type="button" data-i="${i}" aria-pressed="false"><span class="nm">${p.name}</span>`+
   `<b class="num"><small>洗</small>${p.wash}</b>`+(p.cut?`<b class="num"><small>洗+剪</small>${p.cut}</b>`:'')+`</button></div>`;
-let html=`<p class="cat">狗狗<small>洗一洗／洗+剪，都是起價</small></p><div class="rows">`+PETS.map((p,i)=>p.cat?'':petRow(p,i)).join('')+'</div>'+
+let html=`<p class="cat">狗狗<small>洗一洗／洗&#8288;+剪，都是起價</small></p><div class="rows">`+PETS.map((p,i)=>p.cat?'':petRow(p,i)).join('')+'</div>'+
   `<p class="cat">貓咪<small>洗一洗</small></p><div class="rows">`+PETS.map((p,i)=>p.cat?petRow(p,i):'').join('')+'</div>';
 EXTRAS.forEach((x,i)=>{
   if(i===0||EXTRAS[i-1].cat!==x.cat) html+=(i?'</div>':'')+`<p class="cat">${x.cat}<small>${XNOTE[x.cat]}</small></p><div class="rows">`;
@@ -351,6 +372,7 @@ console.assert(PETS.length===21&&PETS.find(p=>p.name==='哈士奇').cut===2500&&
 
 let cur=0;
 const longOn=()=>{const c=side.querySelector('[name=long]');return!!(c&&c.checked)};
+const stick=()=>{side.style.top=Math.min(84,innerHeight-side.offsetHeight-76)+'px'};addEventListener('resize',stick); // 說明卡比螢幕高時，往下滑要看得到最下面的按鈕
 const sideHome=side.parentNode;matchMedia('(max-width:860px)').addEventListener('change',e=>{if(!e.matches)sideHome.append(side)});
 function show(i,scroll){
   cur=i;const p=PETS[i];
@@ -366,6 +388,7 @@ function show(i,scroll){
   updatePrice();
   if(!reduce){side.classList.remove('swap');void side.offsetWidth;side.classList.add('swap')}
   // 手機：說明卡搬到點的那一列下面，畫面不會跳回最上面；電腦版留在右邊
+  stick();
   if(scroll){const r=picks[i].closest('.row')||picks[i];r.after(side);if(side.getBoundingClientRect().bottom>innerHeight-80)r.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}else if(side.parentNode!==sideHome)sideHome.append(side);
 }
 function updatePrice(){side.querySelectorAll('[data-p]').forEach(b=>b.innerHTML=money(priceOf(PETS[cur],b.dataset.p,longOn()))+'<small>起</small>')}
@@ -470,7 +493,7 @@ render();
 // 清單自我檢查：加兩項再清掉，合計要對
 {add({i:SHIBA,svc:'cut',long:true});add({x:0});const s=render();console.assert(s===1100,'柴犬洗+剪長毛 1050＋貴賓臉 50 應為 1100');cart.clear();render();toast.textContent=''}
 
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'9999px 0px -12% 0px'});
 document.querySelectorAll('.reveal').forEach(el=>reduce?el.classList.add('in'):io.observe(el));
 }
 </script>
