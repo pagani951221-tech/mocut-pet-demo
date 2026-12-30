@@ -1,15 +1,15 @@
 // 剪毛：看得到就播一次；左右拖，剪刀跟著手指走（影片是 Blender 算好的，位置公式和 fur.py 一樣）
-const F=$('#film'),V=clip('m/cut'),hint=$('#hint');let done=0,drag=null,raf=0,cur=0,tgt=0;V.setAttribute('aria-hidden','true');
+const F=$('#film'),V=clip('m/cut'),hint=$('#hint');let S,done=0,drag=null,raf=0,cur=0,tgt=0;V.setAttribute('aria-hidden','true');
 const xAt=t=>{const u=(t-.5)/.235,p=u-.8*Math.sin(2*Math.PI*u)/(2*Math.PI),a=(80-160*p/6)*Math.PI/180;return .5+2.3611*8.35*Math.sin(a)/(113-8.35*Math.cos(a))},T0=.5,T1=1.91,XS=Array.from({length:86},(_,i)=>[T0+i/60,xAt(T0+i/60)]);
 const tAt=x=>{const a=XS[0][1],b=XS[84][1];if(x>=a)return Math.max(.12,T0-(x-a)*2.4);if(x<=b)return Math.min(3.17,T1+(b-x)*5);let i=XS.findIndex(q=>q[1]<x);const p=XS[i-1],q=XS[i];return p[0]+(q[0]-p[0])*(p[1]-x)/(p[1]-q[1])};
 const fx=e=>{const c=cover(F,SM?.96:1.6),r=F.getBoundingClientRect(),x=(e.clientX-r.left-c.x)/c.W;return SM?.2+x*.6:x};
 const end=()=>{F.classList.remove('live');hint.classList.add('on')};
-if(RM){V.poster='m/end'+SM+'.webp';hint.textContent='左右拖剪刀，可以自己剪'}F.append(V);
+if(RM){V.poster='m/end'+SM+'.webp';hint.textContent='左右拖剪刀，可以自己剪'}F.append(V);S=scrub(V,'m/cut-d');
 seen(F,on=>{if(!on)return V.pause();load(V);if(RM)return end();if(!done&&!drag)play(V)});V.addEventListener('ended',()=>{done=1;end()});
-const step=()=>{cur+=(tgt-cur)*.32;if(!V.seeking&&V.readyState>1)V.currentTime=cur;raf=drag||Math.abs(tgt-cur)>.01?requestAnimationFrame(step):0;if(!raf)rel()};
-const rel=()=>{done=1;if(RM){V.currentTime=3.18}else if(cur>.45)play(V)};
+const step=()=>{cur+=(tgt-cur)*.32;S.to(cur);raf=drag||Math.abs(tgt-cur)>.01?requestAnimationFrame(step):0;if(!raf)rel()};
+const rel=()=>{done=1;S.end();if(RM){V.currentTime=3.18}else if(cur>.45)play(V)};
 F.addEventListener('pointerdown',e=>{if(e.button)return;drag={x:e.clientX,m:0}});
-addEventListener('pointermove',e=>{if(!drag)return;if(!drag.m){if(Math.abs(e.clientX-drag.x)<6)return;drag.m=1;load(V);V.pause();cur=V.currentTime;hint.classList.remove('on')}tgt=tAt(fx(e));if(!raf)raf=requestAnimationFrame(step)});
+addEventListener('pointermove',e=>{if(!drag)return;if(!drag.m){if(Math.abs(e.clientX-drag.x)<6)return;drag.m=1;load(V);V.pause();cur=S.t;hint.classList.remove('on')}tgt=tAt(fx(e));if(!raf)raf=requestAnimationFrame(step)});
 const again=()=>{hint.classList.remove('on');load(V);V.currentTime=0;play(V)};$('#again')?.addEventListener('click',again);
 const up=()=>{if(!drag)return;const m=drag.m;drag=null;if(!m&&!RM)again()};addEventListener('pointerup',up);addEventListener('pointercancel',()=>{drag=null});
 
